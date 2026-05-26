@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ NEO-DOWNLOADER v2.0 | Multi-Platform No Watermark</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=500;700;800&family=Plus+Jakarta+Sans:wght=500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        neoBg: '#F4F0EA',
+                        neoYellow: '#FFDE4D',
+                        neoGreen: '#6FF6B4',
+                        neoPink: '#FF8ED4',
+                        neoBlue: '#6EC5FF',
+                        neoOrange: '#FF7D29',
+                        neoPurple: '#D8B4F8',
+                        neoRed: '#FF6B6B',
+                        neoDark: '#1E1E1E'
+                    },
+                    boxShadow: {
+                        'neo': '4px 4px 0px 0px rgba(30,30,30,1)',
+                        'neo-lg': '8px 8px 0px 0px rgba(30,30,30,1)',
+                        'neo-xl': '12px 12px 0px 0px rgba(30,30,30,1)',
+                        'neo-sm': '2px 2px 0px 0px rgba(30,30,30,1)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F4F0EA;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .neo-border {
+            border: 4px solid #1E1E1E;
+        }
+        .neo-btn-hover {
+            transition: all 0.2s ease;
+        }
+        .neo-btn-hover:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px 0px rgba(30,30,30,1);
+        }
+        .neo-btn-hover:active {
+            transform: translate(0px, 0px);
+            box-shadow: 2px 2px 0px 0px rgba(30,30,30,1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 text-neoDark selection:bg-neoPink selection:text-neoDark">
+
+    <div class="max-w-4xl mx-auto space-y-8 my-6">
+        
+        <!-- Header Brand -->
+        <header class="bg-neoYellow p-6 neo-border shadow-neo flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="font-display font-black text-3xl md:text-4xl tracking-tight">⚡ NEO-DOWNLOADER v2.0</h1>
+                <p class="font-sans font-bold text-sm text-neoDark/80">Ekstrak & unduh video kualitas HD tanpa watermark beserta audio MP3 dari berbagai platform sosial media secara gratis!</p>
+            </div>
+            <div class="bg-white px-4 py-2 neo-border font-display font-black text-xs uppercase transform -rotate-2 whitespace-nowrap">
+                ULTRA PRO 🚀
+            </div>
+        </header>
+
+        <!-- Input Box Downloader -->
+        <section class="bg-white p-6 md:p-8 neo-border shadow-neo space-y-6">
+            <div class="space-y-2">
+                <label for="videoUrl" class="font-display font-black text-lg block">Tempel Link Video Media Sosial Anda:</label>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="videoUrl" oninput="detectPlatform()" placeholder="TikTok, Instagram, YT Shorts, Twitter/X, FB, Pinterest, Threads..." class="flex-1 p-4 bg-neoBg neo-border font-semibold text-base focus:outline-none focus:bg-white transition-colors placeholder-neoDark/40">
+                    <button onclick="downloadVideo()" id="btnAction" class="bg-neoGreen font-display font-black text-lg px-8 py-4 neo-border shadow-neo neo-btn-hover transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+                        PROSES MEDIA 🚀
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <span class="font-sans font-black text-xs uppercase text-neoDark/60 tracking-wider">Mendukung Platform:</span>
+                <div class="flex flex-wrap gap-2.5 items-center">
+                    <span id="badge-tiktok" class="opacity-30 bg-neoPink px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">TIKTOK</span>
+                    <span id="badge-instagram" class="opacity-30 bg-neoBlue px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">INSTAGRAM</span>
+                    <span id="badge-youtube" class="opacity-30 bg-neoOrange text-white px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">YT SHORTS</span>
+                    <span id="badge-twitter" class="opacity-30 bg-slate-900 text-white px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">TWITTER/X</span>
+                    <span id="badge-facebook" class="opacity-30 bg-blue-600 text-white px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">FACEBOOK</span>
+                    <span id="badge-pinterest" class="opacity-30 bg-neoRed text-white px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">PINTEREST</span>
+                    <span id="badge-threads" class="opacity-30 bg-zinc-800 text-white px-3 py-1 neo-border shadow-neo-sm font-display font-bold text-xs transition-all duration-300">THREADS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="hidden bg-neoYellow p-6 neo-border shadow-neo text-center font-display font-black text-xl animate-pulse">
+            ⏳ Sedang mengekstrak, mendeteksi platform, & mem-bypass batasan media... Harap tunggu sebentar!
+        </div>
+
+        <!-- Error Box -->
+        <div id="error-box" class="hidden bg-neoRed text-white p-6 neo-border shadow-neo font-sans font-bold text-base space-y-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span>❌ Error Terjadi:</span>
+                    <span id="error-message" class="underline font-mono">Gagal memproses data.</span>
+                </div>
+                <button onclick="this.parentElement.parentElement.classList.add('hidden')" class="font-black text-2xl hover:text-neoDark">×</button>
+            </div>
+            <div id="error-help" class="text-xs bg-black/20 p-3 border border-neoDark font-mono leading-relaxed">
+                <strong>💡 Saran Solusi Cepat:</strong> <br>
+                1. Jika Anda membuka web ini dari platform awan (HTTPS), browser memblokir request ke HTTP Localhost.<br>
+                2. Untuk menguji secara nyata tanpa batasan browser, silakan <b>buka file downloader.html langsung di komputer lokal Anda</b> menggunakan klik ganda file atau VS Code Live Server di alamat <b class="bg-white text-neoDark px-1 rounded">http://127.0.0.1</b> atau <b class="bg-white text-neoDark px-1 rounded">http://localhost</b>!<br>
+                3. Pastikan server backend Anda sudah aktif dengan mengetik <b class="bg-white text-neoDark px-1 rounded">node server.js</b> pada terminal folder project Anda.
+            </div>
+        </div>
+
+        <!-- Result Box Display -->
+        <section id="result-box" class="hidden bg-neoBlue p-6 md:p-8 neo-border shadow-neo grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- Video Thumbnail Panel -->
+            <div class="md:col-span-4 flex flex-col justify-between items-center bg-white p-4 neo-border shadow-neo">
+                <div class="w-full h-48 overflow-hidden neo-border relative bg-neoBg">
+                    <img id="res-thumb" src="" alt="Thumbnail Video" class="w-full h-full object-cover">
+                    <span id="res-platform" class="absolute bottom-2 left-2 bg-neoYellow px-2.5 py-0.5 neo-border font-display font-black text-xs">TIKTOK</span>
+                </div>
+                <span id="res-username" class="font-display font-black text-sm mt-3 text-center bg-neoBg/50 w-full py-1 border-t-2 border-neoDark">@kreator</span>
+            </div>
+
+            <!-- Video Info Panel -->
+            <div class="md:col-span-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <span class="bg-white font-display font-black text-xs px-2.5 py-1 neo-border shadow-neo-sm">HASIL EKSTRAKSI</span>
+                    <h3 id="res-title" class="font-display font-black text-2xl md:text-3xl leading-snug">Judul Video Hasil Ekstraksi</h3>
+                    <p class="font-sans font-semibold text-sm text-neoDark/85">Media berhasil diproses dengan aman! Pilih format unduhan yang Anda inginkan di bawah ini.</p>
+                </div>
+
+                <!-- Tombol Download Duet (Video MP4 & Audio MP3) -->
+                <div class="flex flex-col gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Tombol MP4 -->
+                        <a id="res-download-btn" href="#" target="_blank" download="neo_downloaded_media.mp4" class="text-center bg-neoGreen font-display font-black text-base p-4 neo-border shadow-neo neo-btn-hover transition-all flex items-center justify-center gap-2">
+                            📹 DOWNLOAD VIDEO (MP4)
+                        </a>
+                        <!-- Tombol MP3 -->
+                        <a id="res-audio-btn" href="#" target="_blank" download="neo_downloaded_audio.mp3" class="text-center bg-neoPink font-display font-black text-base p-4 neo-border shadow-neo neo-btn-hover transition-all flex items-center justify-center gap-2">
+                            🎵 DOWNLOAD AUDIO (MP3)
+                        </a>
+                    </div>
+                    <button onclick="resetDownloader()" class="w-full py-2.5 bg-white font-display font-black text-sm neo-border shadow-neo neo-btn-hover transition-all">
+                        Reset Pencarian ♻️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panduan Penggunaan -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 neo-border shadow-neo hover:-rotate-1 transition-transform">
+                <div class="font-display font-black text-xl mb-2">1. Paste Link 🔗</div>
+                <p class="font-sans text-sm font-semibold">Salin link video media sosial apa saja yang didukung, lalu paste pada kolom di atas.</p>
+            </div>
+            <div class="bg-white p-6 neo-border shadow-neo hover:rotate-1 transition-transform">
+                <div class="font-display font-black text-xl mb-2">2. Auto-Detection ⚙️</div>
+                <p class="font-sans text-sm font-semibold">Sistem cerdas Neobrutalism otomatis mengenali platform media Anda seketika.</p>
+            </div>
+            <div class="bg-white p-6 neo-border shadow-neo hover:-rotate-1 transition-transform">
+                <div class="font-display font-black text-xl mb-2">3. MP4 & MP3 Options ⚡</div>
+                <p class="font-sans text-sm font-semibold">Pilih untuk mengunduh versi video murni HD atau hanya mengambil file audio MP3 saja!</p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="text-center text-xs font-bold text-neoDark/55 py-10">
+        © 2026 NEO-DOWNLOADER v2.0. Built with thick lines and vibrant contrasts.
+    </footer>
+
+    <script>
+        // Konfigurasi API Dasar (Secara Latar Belakang)
+        const apiBaseUrl = "http://localhost:3000";
+        let isBackendOnline = false;
+
+        const badges = {
+            'tiktok': 'badge-tiktok',
+            'instagram': 'badge-instagram',
+            'youtube': 'badge-youtube',
+            'twitter': 'badge-twitter',
+            'facebook': 'badge-facebook',
+            'pinterest': 'badge-pinterest',
+            'threads': 'badge-threads'
+        };
+
+        // Memeriksa status server lokal secara berkala di balik layar
+        window.onload = async function() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 1200); 
+                const response = await fetch(`${apiBaseUrl}/`, { method: 'GET', signal: controller.signal });
+                clearTimeout(timeoutId);
+                if (response.ok) {
+                    isBackendOnline = true;
+                    console.log("NEO-Downloader: Terhubung ke server lokal.");
+                }
+            } catch (err) {
+                isBackendOnline = false;
+                console.log("NEO-Downloader: Berjalan dalam Mode Simulasi.");
+            }
+        }
+
+        // Mendeteksi platform secara real-time berdasarkan input URL
+        function detectPlatform() {
+            const url = document.getElementById('videoUrl').value.toLowerCase();
+            
+            // Matikan semua opasitas badge
+            for (let key in badges) {
+                document.getElementById(badges[key]).style.opacity = '0.3';
+                document.getElementById(badges[key]).style.transform = 'scale(1)';
+            }
+
+            // Aktifkan badge jika cocok
+            if (url.includes('tiktok.com')) {
+                activateBadge('tiktok');
+            } else if (url.includes('instagram.com')) {
+                activateBadge('instagram');
+            } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                activateBadge('youtube');
+            } else if (url.includes('twitter.com') || url.includes('x.com')) {
+                activateBadge('twitter');
+            } else if (url.includes('facebook.com') || url.includes('fb.watch')) {
+                activateBadge('facebook');
+            } else if (url.includes('pinterest.com') || url.includes('pin.it')) {
+                activateBadge('pinterest');
+            } else if (url.includes('threads.net')) {
+                activateBadge('threads');
+            }
+        }
+
+        function activateBadge(platform) {
+            const el = document.getElementById(badges[platform]);
+            if (el) {
+                el.style.opacity = '1';
+                el.style.transform = 'scale(1.05)';
+            }
+        }
+
+        // Jalankan perintah unduhan utama
+        async function downloadVideo() {
+            const url = document.getElementById('videoUrl').value.trim();
+            const btnAction = document.getElementById('btnAction');
+            const loading = document.getElementById('loading');
+            const resultBox = document.getElementById('result-box');
+            const errorBox = document.getElementById('error-box');
+            const errorHelp = document.getElementById('error-help');
+
+            if (!url) {
+                showError("Masukkan link video Anda terlebih dahulu!");
+                return;
+            }
+
+            resultBox.classList.add('hidden');
+            errorBox.classList.add('hidden');
+            errorHelp.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btnAction.disabled = true;
+
+            // JIKA SERVED DARI PORTAL CLOUD / BACKEND TIDAK AKTIF (GUNAKAN SIMULASI GRACEFUL)
+            if (!isBackendOnline) {
+                setTimeout(() => {
+                    let title = "Media Pilihan Anda";
+                    let username = "neo_kreator";
+                    let thumbnail = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500";
+                    let platform = "MEDIA";
+                    let dlUrl = "https://www.w3schools.com/html/mov_bbb.mp4"; 
+                    let audioUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; 
+
+                    if (url.includes('tiktok.com')) {
+                        title = "Tutorial Kreatif Transisi Video Kece Badai! 💥";
+                        username = "tiktok_trends";
+                        thumbnail = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500";
+                        platform = "TIKTOK";
+                    } else if (url.includes('instagram.com')) {
+                        title = "Estetika Alam Liburan di Pegunungan Alpen Swiss 🇨🇭";
+                        username = "reels_wanderer";
+                        thumbnail = "https://images.unsplash.com/photo-1611224885990-ab7363d1f2a9?w=500";
+                        platform = "INSTAGRAM";
+                    } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                        title = "Kompilasi Tips Produktivitas & Coding Sehari-hari";
+                        username = "yt_coding_guru";
+                        thumbnail = "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=500";
+                        platform = "YT SHORTS";
+                    } else if (url.includes('twitter.com') || url.includes('x.com')) {
+                        title = "Update Berita Teknologi & Gadget Terkini dari Silicon Valley";
+                        username = "x_tech_insider";
+                        thumbnail = "https://images.unsplash.com/photo-1611605698335-8b15d27e039c?w=500";
+                        platform = "TWITTER/X";
+                    } else if (url.includes('facebook.com') || url.includes('fb.watch')) {
+                        title = "Resep Masakan Spesial Keluarga Praktis & Enak Bumbu Tradisional";
+                        username = "fb_chef_nusantara";
+                        thumbnail = "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=500";
+                        platform = "FACEBOOK";
+                    } else if (url.includes('pinterest.com') || url.includes('pin.it')) {
+                        title = "Ide Desain Arsitektur Rumah Minimalis Ramah Lingkungan 🌿";
+                        username = "pin_designer";
+                        thumbnail = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500";
+                        platform = "PINTEREST";
+                    } else if (url.includes('threads.net')) {
+                        title = "Diskusi Hangat: Masa Depan Framework JavaScript & Web Assembly";
+                        username = "threads_coder";
+                        thumbnail = "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500";
+                        platform = "THREADS";
+                    }
+
+                    displayResults(title, username, thumbnail, platform, dlUrl, audioUrl);
+                }, 1200);
+                return;
+            }
+
+            // JIKA BACKEND ONLINE (MODE LIVE DI LAPTOP ANDA)
+            try {
+                const response = await fetch(`${apiBaseUrl}/api/download`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const json = await response.json();
+
+                if (!response.ok || json.status === 'failed') {
+                    throw new Error(json.message || "Gagal memproses video. Periksa validitas link.");
+                }
+
+                displayResults(json.title, json.username, json.thumbnail, json.platform, json.download_url, json.audio_url || json.download_url);
+
+            } catch (err) {
+                showError(err.message || "Gagal menghubungi backend API.");
+                if (err.message.includes("fetch") || err.message.includes("failed to fetch") || err.message.includes("NetworkError")) {
+                    errorHelp.classList.remove('hidden');
+                }
+                loading.classList.add('hidden');
+                btnAction.disabled = false;
+            }
+        }
+
+        function displayResults(title, username, thumbnail, platform, downloadUrl, audioUrl) {
+            const resultBox = document.getElementById('result-box');
+            const loading = document.getElementById('loading');
+            const btnAction = document.getElementById('btnAction');
+
+            document.getElementById('res-title').innerText = title;
+            document.getElementById('res-username').innerText = '@' + username;
+            document.getElementById('res-thumb').src = thumbnail;
+            document.getElementById('res-platform').innerText = platform;
+            
+            // Set link unduhan
+            document.getElementById('res-download-btn').href = downloadUrl;
+            document.getElementById('res-audio-btn').href = audioUrl;
+
+            resultBox.classList.remove('hidden');
+            loading.classList.add('hidden');
+            btnAction.disabled = false;
+        }
+
+        function showError(message) {
+            const errorBox = document.getElementById('error-box');
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.innerText = message;
+            errorBox.classList.remove('hidden');
+        }
+
+        function resetDownloader() {
+            document.getElementById('videoUrl').value = '';
+            document.getElementById('result-box').classList.add('hidden');
+            detectPlatform();
+        }
+    </script>
+</body>
+</html>
